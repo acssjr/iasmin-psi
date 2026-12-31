@@ -45,6 +45,12 @@
   will-change: transform, opacity;
 }
 
+.floatingWhatsAppDock[data-footer-visible='true'] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
 .floatingWhatsApp {
   display: grid;
   place-items: center;
@@ -1070,6 +1076,10 @@
 .closing .secondaryAction:hover,
 .closing .secondaryAction:focus-visible {
   background: color-mix(in srgb, var(--cream) 15%, transparent);
+}
+
+.footerShell {
+  background: var(--espresso);
 }
 
 .footer {

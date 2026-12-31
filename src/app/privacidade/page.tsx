@@ -1,5 +1,6 @@
 
 import { ContentText, ContentAnchor } from '@/components/cms/content'
+import { DeveloperCredit } from '@/components/developer-credit'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
@@ -19,13 +20,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function PrivacyPage() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.header}>
         <Link href="/"><ContentText fallback="Iasmin Portugal" /></Link>
         <span><ContentText fallback="Psicologia clínica" /></span>
       </header>
 
-      <article className={styles.article}>
+      <main className={styles.main}>
+        <article className={styles.article}>
         <p className={styles.eyebrow}><ContentText fallback="Privacidade e transparência" /></p>
         <h1><ContentText fallback="Seus dados merecem o mesmo cuidado que a sua história." /></h1>
         <p className={styles.lead}><ContentText fallback="Esta página explica de forma direta o que é coletado no percurso de autoconhecimento e como essas informações são tratadas." /></p>
@@ -72,6 +74,11 @@ export default function PrivacyPage() {
           <p><ContentText fallback="Este site não é um canal de emergência. Em risco imediato, ligue 192 para o SAMU ou 188 para o CVV." /></p>
         </aside>
       </article>
-    </main>
+      </main>
+
+      <footer>
+        <DeveloperCredit />
+      </footer>
+    </div>
   )
 }
