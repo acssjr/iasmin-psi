@@ -1,6 +1,15 @@
-.page {
+.wrapper {
+  display: flex;
+  flex-direction: column;
   min-height: 100svh;
-  padding: 1.25rem;
+  background: var(--ivory);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.25rem 0;
   background: var(--ivory);
 }
 
@@ -34,9 +43,9 @@
 
 .shell {
   display: grid;
+  flex: 1;
   align-items: center;
   width: min(100%, 64rem);
-  min-height: calc(100svh - 4rem);
   margin: 0 auto;
   padding: clamp(2.5rem, 7vw, 5.5rem) 0;
 }

@@ -10,6 +10,7 @@ import { gsap } from 'gsap'
 
 import { trackSafeEvent } from '@/lib/analytics'
 import { BrandLogo } from '@/components/brand-logo'
+import { DeveloperCredit } from '@/components/developer-credit'
 import { JOURNEY_CONTENT_VERSION, journeyTopics } from '@/lib/journey-content'
 import { getJourneyResult } from '@/lib/journey'
 import { getSchedulingWhatsAppHref } from '@/lib/whatsapp'
@@ -57,7 +58,7 @@ export function JourneyShell() {
   const [submissionId, setSubmissionId] = useState<string | null>(null)
   const [topicId, setTopicId] = useState<JourneyTopicId | null>(null)
   const [view, setView] = useState<JourneyView>({ kind: 'age-gate' })
-  const scope = useRef<HTMLElement>(null)
+  const scope = useRef<HTMLDivElement>(null)
   const questionIndex = view.kind === 'question' ? view.index : -1
   const scheduleHref = getSchedulingWhatsAppHref()
 
@@ -116,5 +117,5 @@ export function JourneyShell() {
   else if (view.kind === 'submission-error') content = <div className={styles.intro}><p className={styles.eyebrow}><ContentText fallback="Não foi possível concluir agora" /></p><h1><ContentText fallback="Suas respostas continuam neste dispositivo enquanto esta página estiver aberta." /></h1><p><ContentText fallback="Tente novamente em alguns instantes ou converse com Iasmin pelo WhatsApp." /></p><button className={styles.primaryButton} type="button" onClick={() => void submitJourney()}><ContentText fallback="Tentar novamente" /></button></div>
   else content = <JourneyPreparing />
 
-  return <main className={styles.page} ref={scope}><header className={styles.header}><Link aria-label="Voltar para a página inicial" href="/"><BrandLogo className={styles.headerLogo} label="Iasmin psi" tone="terracotta" variant="signature" /></Link><span><ContentText fallback="Psicologia clínica" /></span></header><section className={styles.shell} data-journey-step>{content}</section></main>
+  return <div className={styles.wrapper} ref={scope}><div className={styles.page}><header className={styles.header}><Link aria-label="Voltar para a página inicial" href="/"><BrandLogo className={styles.headerLogo} label="Iasmin psi" tone="terracotta" variant="signature" /></Link><span><ContentText fallback="Psicologia clínica" /></span></header><main className={styles.shell} data-journey-step>{content}</main></div><footer><DeveloperCredit /></footer></div>
 }

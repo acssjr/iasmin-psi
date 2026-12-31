@@ -2,7 +2,7 @@
 
 import { ContentText } from '@/components/cms/content'
 
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -60,6 +60,28 @@ export function FloatingWhatsAppAction() {
     },
     { scope: dock },
   )
+
+  useEffect(() => {
+    const node = dock.current
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+
+    const credit = document.querySelector('[data-developer-credit]') ?? document.querySelector('footer')
+    if (!credit) {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        node.dataset.footerVisible = entry.isIntersecting ? 'true' : 'false'
+      },
+      { threshold: 0.01 },
+    )
+
+    observer.observe(credit)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <div className={styles.floatingWhatsAppDock} ref={dock}>

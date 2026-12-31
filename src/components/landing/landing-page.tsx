@@ -4,6 +4,7 @@ import { ContentImage as Image } from '@/components/cms/content'
 import Link from 'next/link'
 
 import { BrandLogo } from '@/components/brand-logo'
+import { DeveloperCredit } from '@/components/developer-credit'
 import { JourneyTransitionLink, JourneyTransitionProvider } from '@/components/journey-transition'
 import { TrackedLink } from '@/components/tracked-link'
 import { getSchedulingWhatsAppHref } from '@/lib/whatsapp'
@@ -315,7 +316,8 @@ function ClosingSection() {
 
 function SiteFooter() {
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footerShell}>
+      <div className={styles.footer}>
       <div className={styles.footerTop}>
         <BrandLogo className={styles.footerLogo} tone="cream" variant="full" />
         <p><ContentText fallback="Iasmin Portugal de Souza Costa · Psicóloga Clínica · CRP 03/33160" /></p>
@@ -344,6 +346,8 @@ function SiteFooter() {
       </div>
       <p className={styles.emergencyNotice}><ContentText fallback="Este site não é um canal de emergência. Em risco imediato, ligue 192 para o SAMU ou 188 para o CVV." /></p>
       <p className={styles.copyright}><ContentText fallback="© " />{new Date().getFullYear()}<ContentText fallback=" Iasmin Portugal. Todos os direitos reservados." /></p>
+      </div>
+      <DeveloperCredit />
     </footer>
   )
 }
